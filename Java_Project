@@ -1,0 +1,86 @@
+class Person {
+    String name;
+    int age;
+
+    Person(String name, int age) {
+        this.name = name;
+        this.age = age;
+    }
+
+    void showRole() {
+        System.out.println("I am a Person.");
+    }
+}
+
+class Teacher extends Person {
+    String subject;
+    double salary;
+
+    Teacher(String name, int age, String subject, double salary) {
+        super(name, age);
+        this.subject = subject;
+        this.salary = salary;
+    }
+
+    @Override
+    void showRole() {
+        System.out.println("I am a Teacher. I teach " + subject + ".");
+        System.out.println("Name: " + name +
+                " | Age: " + age +
+                " | Salary: " + salary);
+    }
+}
+
+class Student extends Person {
+    int rollNumber;
+    String course;
+
+    Student(String name, int age, int rollNumber, String course) {
+        super(name, age);
+        this.rollNumber = rollNumber;
+        this.course = course;
+    }
+
+    @Override
+    void showRole() {
+        System.out.println("I am a Student. I study " + course + ".");
+        System.out.println("Name: " + name +
+                " | Roll No: " + rollNumber +
+                " | Age: " + age);
+    }
+}
+
+public class SchoolAdmin {
+    public static void main(String[] args) {
+
+        Person[] people = new Person[3];
+
+        people[0] = new Teacher(
+                "Mr. Sharma",
+                35,
+                "Mathematics",
+                55000
+        );
+
+        people[1] = new Student(
+                "Riya Singh",
+                20,
+                101,
+                "B.Sc CS"
+        );
+
+        people[2] = new Student(
+                "Arjun Mehta",
+                19,
+                102,
+                "B.Tech IT"
+        );
+
+        System.out.println("=== School Administration System ===\n");
+
+        for (Person p : people) {
+            p.showRole();
+            System.out.println();
+        }
+    }
+}
